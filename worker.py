@@ -106,6 +106,8 @@ def _prepare_input(job: Job, manifest: dict, db: Session) -> Path:
     job_dir = JOB_DATA_DIR / job.id
     input_dir = job_dir / "input"
     output_dir = job_dir / "output"
+    if job_dir.exists():
+        shutil.rmtree(job_dir)
     input_dir.mkdir(parents=True, exist_ok=True)
     output_dir.mkdir(parents=True, exist_ok=True)
 
